@@ -27,9 +27,14 @@ _configure_prosody() {
 
     ynh_print_info "Adding Prosody configuration files..."
 
-    # Add 00.cfg.lua, needed to customize some settings acrros all prosody vhosts
-    ynh_config_add --template="00.cfg.lua" --destination="/etc/prosody/conf.avail/00.cfg.lua"
-    ln -srf /etc/prosody/conf.avail/00.cfg.lua /etc/prosody/conf.d/
+    # Include prosody.ynh-global.cfg.lua before the first vhost, allowing us to customize some settings across all vhosts
+    if ! grep -q '^Include "prosody.ynh-global.cfg.lua"' /etc/prosody/prosody.cfg.lua ; then
+        sed -i 's/^VirtualHost "localhost"/Include "prosody.ynh-global.cfg.lua"\n\nVirtualHost "localhost"/' /etc/prosody/prosody.cfg.lua
+        # Remove residual files from v0.12.4~ynh121
+        ynh_safe_rm /etc/prosody/conf.d/00.cfg.lua
+        ynh_safe_rm /etc/prosody/conf.avail/00.cfg.lua
+    fi
+    ynh_config_add --template="prosody.ynh-global.cfg.lua" --destination="/etc/prosody/prosody.ynh-global.cfg.lua"
 
     # Add domain configuration
     ynh_config_add --template="domain.tpl.cfg.lua" --destination="/etc/prosody/conf.avail/${domain}.cfg.lua"
