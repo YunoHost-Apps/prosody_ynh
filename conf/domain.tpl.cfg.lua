@@ -1,7 +1,11 @@
 VirtualHost "__DOMAIN__"
   enable = true
   ssl = {
-        key = "/etc/yunohost/certs/__DOMAIN__/key.pem";
+        key =         "/etc/yunohost/certs/__DOMAIN__/key.pem";
+        certificate = "/etc/yunohost/certs/__DOMAIN__/crt.pem";
+  }
+  c2s_direct_tls_ssl = {
+        key =         "/etc/yunohost/certs/__DOMAIN__/key.pem";
         certificate = "/etc/yunohost/certs/__DOMAIN__/crt.pem";
   }
   authentication = "ldap"
