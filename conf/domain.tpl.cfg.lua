@@ -8,6 +8,10 @@ VirtualHost "__DOMAIN__"
         key =         "/etc/yunohost/certs/__DOMAIN__/key.pem";
         certificate = "/etc/yunohost/certs/__DOMAIN__/crt.pem";
   }
+  s2s_direct_tls_ssl = {
+        key =         "/etc/yunohost/certs/__DOMAIN__/key.pem";
+        certificate = "/etc/yunohost/certs/__DOMAIN__/crt.pem";
+  }
   authentication = "ldap"
   ldap_base = "ou=users,dc=yunohost,dc=org"
   ldap_filter = "(&(|(mail=$user@$host)(uid=$user))(permission=cn=__APP__.main,ou=permission,dc=yunohost,dc=org))"
